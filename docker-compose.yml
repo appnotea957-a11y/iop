@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tryfit
+      POSTGRES_PASSWORD: tryfit
+      POSTGRES_DB: tryfit
+    ports:
+      - "5432:5432"
+    volumes:
+      - tryfit_pg:/var/lib/postgresql/data
+volumes:
+  tryfit_pg:
